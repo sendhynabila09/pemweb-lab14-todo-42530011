@@ -204,6 +204,24 @@ const renderTasks = (tasks) => {
         prioPill.textContent = task.priority;
 
         meta.append(catPill, prioPill);
+        // Lab Challenge 1 - Overdue Highlight
+const now = new Date();
+
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+const isOverdue = !isDone &&
+    task.due_date &&
+    task.due_date < today;
+
+if (isOverdue) {
+    li.classList.add('is-overdue');
+
+    const overduePill = document.createElement('span');
+    overduePill.className = 'pill pill-overdue';
+    overduePill.textContent = 'Terlambat';
+
+    meta.appendChild(overduePill);
+}
 
         if (task.due_date) {
             const duePill = document.createElement('span');

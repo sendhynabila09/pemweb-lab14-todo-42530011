@@ -410,3 +410,14 @@ input.is-invalid {
 .hidden {
     display: none !important;
 }
+/* Lab Challenge 1 - Overdue Highlight */
+.task-item.is-overdue {
+    border-color: #ef4444;
+    background: #301b25;
+}
+
+.pill-overdue {
+    background: #7f1d1d;
+    color: #fecaca;
+    border-color: #ef4444;
+}
